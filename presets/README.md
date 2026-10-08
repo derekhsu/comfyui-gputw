@@ -198,3 +198,18 @@ download. Other GGUF quantizations (Q3_K_M 1.55 GB, Q5_K_M 2.41 GB,
 Q6_K 2.85 GB, Q8_0 3.66 GB) and 7B variants are available in
 `cmeka/SeedVR2-GGUF` — copy this preset and swap the filename (and preset
 `name`) to switch.
+
+### triposplat.yaml
+
+TripoSplat (VAST-AI) image-to-3D-Gaussian-splat stack — single 2D image to
+previewable/exportable splat (SPZ) or GLB mesh. All nodes are ComfyUI core
+(`comfy_extras/nodes_triposplat.py`); no custom nodes needed. Model weights
+total ~4.3 GB, light enough for any supported GPU.
+
+- `diffusion_model`    — `VAST-AI/TripoSplat` → `diffusion_models/triposplat_fp16.safetensors` (707 MB)
+- `clip_vision`        — `VAST-AI/TripoSplat` → `clip_vision/dino_v3_vit_h.safetensors` (1.6 GB)
+- `vae`                — `VAST-AI/TripoSplat` → `vae/triposplat_vae_decoder_fp16.safetensors` (550 MB)
+- `vae`                — `VAST-AI/TripoSplat` → `vae/flux2-vae.safetensors` (321 MB, only for GLB mesh export)
+- `background_removal` — `Comfy-Org/BiRefNet` → `background_removal/birefnet.safetensors` (424 MB, only when the subgraph's `remove_background` is enabled)
+
+All files are public HuggingFace repos; no `HF_TOKEN` required.

@@ -23,6 +23,8 @@ TYPE_DIRECTORIES = {
     "controlnet": "controlnet",
     "upscale_model": "upscale_models",
     "seedvr2": "SEEDVR2",
+    "clip_vision": "clip_vision",
+    "background_removal": "background_removal",
 }
 
 PID1_SECRET_VARS = (

@@ -1,0 +1,55 @@
+version: 1
+name: triposplat
+
+# TripoSplat (VAST-AI): single 2D image -> 3D Gaussian splat. Core ComfyUI
+# nodes (comfy/ldm/triposplat, comfy_extras/nodes_triposplat.py) — no custom
+# nodes required. Workflow: "Image to Gaussian Splat (TripoSplat)" blueprint /
+# 3d_triposplat_image_to_gaussian_splat template.
+#
+# Weights total ~4.3GB — light enough for any supported GPU; a single preset
+# covers 3090/5090/H200.
+#
+# Model roles (from the workflow's subgraph widgets):
+#   - triposplat_fp16: the diffusion backbone predicting Gaussians
+#   - dino_v3_vit_h: image encoder conditioning the diffusion model
+#   - triposplat_vae_decoder_fp16: decodes latents into splat attributes
+#   - flux2-vae: used when baking splats to mesh for GLB export
+#     (SplatToMesh/SaveGLB path); keep it if you export GLB
+#   - birefnet: background removal — only used when the subgraph's
+#     remove_background input is true (default in the template)
+
+models:
+  - name: triposplat-fp16
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: VAST-AI/TripoSplat
+      filename: diffusion_models/triposplat_fp16.safetensors
+
+  - name: dino-v3-vit-h
+    type: clip_vision
+    source:
+      provider: huggingface
+      repo_id: VAST-AI/TripoSplat
+      filename: clip_vision/dino_v3_vit_h.safetensors
+
+  - name: triposplat-vae-decoder-fp16
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: VAST-AI/TripoSplat
+      filename: vae/triposplat_vae_decoder_fp16.safetensors
+
+  - name: flux2-vae
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: VAST-AI/TripoSplat
+      filename: vae/flux2-vae.safetensors
+
+  - name: birefnet
+    type: background_removal
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/BiRefNet
+      filename: background_removal/birefnet.safetensors
