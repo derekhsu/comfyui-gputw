@@ -1,0 +1,33 @@
+version: 1
+name: krea2-white-marble-aio-fp8
+
+# Krea2 Turbo White Marble AIO V1 FP8 all-in-one checkpoint.
+#
+# Purpose: full-model Krea-2 Turbo fine-tune by RunningHub user 豹豹喵呜
+#          ("白玉" / White Marble edition). Compared to the sibling "墨鱼"
+#          (Moyu) release it reduces color contrast and sharpness, giving
+#          softer portrait output. Recommended sampling: 8 steps, CFG 1.
+# AIO format: the checkpoint embeds the text encoder and VAE, so it loads
+#          through `CheckpointLoaderSimple` from models/checkpoints/ — do
+#          NOT pair it with the standalone diffusion_model + qwen3vl TE +
+#          Wan VAE stack used by the other krea2 presets.
+# File: 22,271,353,138 bytes (20.74 GiB; page shows "21240 MiB").
+# Source: Hugging Face RunningHubAI/rh-krea2-turbo-white-marble-aio-v1-fp8-checkpoint
+#         → Krea2-turbo-White_Marble-AIO_V1_FP8.safetensors
+#         (xet ETag/SHA256 25928ed6d5b7c96506f2c3ffea72248a
+#          9bfc0463555b5c9a542f50a682c2cf59).
+# Hardware: FP8 weights; native fp8 acceleration needs Ada sm_89+ /
+#          Hopper / Blackwell. Older GPUs will upcast — expect heavy VRAM
+#          pressure on 24 GB cards.
+# License: author retains copyright (published by RunningHub on the
+#          author's behalf) — check the original RunningHub model page
+#          before redistribution: runninghub.ai/model/public/2081933104855392258
+# No token required: the repo is public and not gated.
+
+models:
+  - name: krea2-white-marble-aio-fp8
+    type: checkpoint
+    source:
+      provider: huggingface
+      repo_id: RunningHubAI/rh-krea2-turbo-white-marble-aio-v1-fp8-checkpoint
+      filename: Krea2-turbo-White_Marble-AIO_V1_FP8.safetensors

@@ -87,6 +87,23 @@ When a version has multiple files with the same name (common for
 safetensors builds at different precision), use the numeric file id — a
 filename substring would be ambiguous and the CLI will refuse.
 
+### krea2-white-marble-aio-fp8.yaml
+
+Krea2 Turbo White Marble AIO V1 FP8 — a full-model Krea-2 Turbo fine-tune
+(RunningHub author 豹豹喵呜, "白玉" edition). Compared to the sibling "墨鱼"
+(Moyu) release it reduces contrast and sharpness for softer portraits.
+Recommended sampling: 8 steps, CFG 1.
+
+This is an all-in-one checkpoint (embedded text encoder + VAE) installed
+to `models/checkpoints/` — load it with `CheckpointLoaderSimple`; do not
+pair it with the standalone diffusion/TE/VAE stack used by the other
+krea2 presets.
+
+- `checkpoint` — `RunningHubAI/rh-krea2-turbo-white-marble-aio-v1-fp8-checkpoint` → `Krea2-turbo-White_Marble-AIO_V1_FP8.safetensors` (22,271,353,138 bytes)
+
+Public ungated HuggingFace repo; no `HF_TOKEN` required. FP8 weights —
+native fp8 acceleration needs Ada sm_89+ / Hopper / Blackwell.
+
 ### Civitai preview images and metadata sidecars
 
 After each Civitai download, `comfy-models` automatically fetches the
@@ -154,6 +171,18 @@ select the int8 file.
 
 Requires `CIVITAI_API_KEY` / `CIVITAI_TOKEN`.
 
+### moody-krea2-mix-v80-fp8scaled.yaml
+
+Moody Krea2 Mix v80 diffusion model, fp8_scaled-quantized. Uses `file:
+3213091` to select the fp8_scaled file. Needs an fp8-capable GPU (Ada
+sm_89+ / Hopper / Blackwell); pre-Ada cards should use the int8 preset
+above instead.
+
+- `diffusion_model` — Civitai version `3327123` (file `3213091`,
+  13,141,769,512 bytes)
+
+Requires `CIVITAI_API_KEY` / `CIVITAI_TOKEN`.
+
 ### nsfw-loras-krea2.yaml
 
 Seven NSFW LoRAs for Krea-2 from Civitai: anatomical sliders (pubic hair,
@@ -213,3 +242,32 @@ total ~4.3 GB, light enough for any supported GPU.
 - `background_removal` — `Comfy-Org/BiRefNet` → `background_removal/birefnet.safetensors` (424 MB, only when the subgraph's `remove_background` is enabled)
 
 All files are public HuggingFace repos; no `HF_TOKEN` required.
+
+### face-detailer-deps.yaml
+
+Face Detailer runtime detection weights (Impact Pack / Impact Subpack) —
+the two files a Face Detailer workflow needs that live outside HuggingFace
+and Civitai, fetched via the generic `url` provider:
+
+- `ultralytics_bbox` — `yolov12l-face.pt` (53,504,641 bytes, community
+  WiderFace-trained YOLOv12l release)
+- `sams` — `sam_vit_b_01ec64.pth` (375,042,383 bytes, Meta Segment Anything)
+
+### URL-source models
+
+For files that are neither on HuggingFace nor Civitai (detection weights,
+SAM checkpoints, direct release assets), use `provider: url`. The preset
+`name` is the destination filename, `type` must be one of the supported
+types (including `ultralytics_bbox`, `ultralytics_segm`, `sams`), and the
+URL must be `https://`. An optional `sha256` (64-char hex) verifies the
+download before it is moved into place. Downloads stage first, so a failed
+transfer never leaves a partial file at the destination:
+
+```yaml
+- name: yolov12l-face.pt
+  type: ultralytics_bbox
+  source:
+    provider: url
+    url: https://github.com/praysimanjuntak/yolov12face/releases/download/v1.0.0/yolov12l-face.pt
+    # sha256: <64-char hex digest, optional>
+```
