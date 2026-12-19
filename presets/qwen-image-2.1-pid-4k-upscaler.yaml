@@ -1,0 +1,39 @@
+version: 1
+name: qwen-image-2.1-pid-4k-upscaler
+
+# Three downloadable models referenced by the "PID 4K-Upscaler" group of
+# workflows/qwen_image_21/nsfwWorkflowForYour_qwen21V1.json (parsed 2026-09-25):
+#
+#   UNETLoader  pid_1.5_qwenimage_1024_to_4096_4step_bf16.safetensors
+#   CLIPLoader  gemma_2_2b_it_elm_bf16.safetensors (type=pixeldit)
+#   VAELoader   pixel_space   <- ComfyUI BUILT-IN pseudo-VAE (like taesd),
+#                                no file, nothing to download
+#   VAELoader   qwen_image_vae.safetensors
+#
+# All PiD/PixelDiT nodes used by the group (PiDConditioning, ManualSigmas,
+# ResizeImagesByLongerEdge, CapitanAdvancedEnhancer) are ComfyUI core from
+# v0.37.x; CLIPLoader type "pixeldit" exists in v0.37.2.
+#
+# License: PixelDiT/PiD weights are NVIDIA NSCLv1 (non-commercial research
+# only). Verify against your use case before redistributing outputs.
+models:
+  - name: pid-1.5-qwenimage-4step
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/PixelDiT
+      filename: diffusion_models/pid_1.5_qwenimage_1024_to_4096_4step_bf16.safetensors
+
+  - name: gemma-2-2b-it-elm
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/PixelDiT
+      filename: text_encoders/gemma_2_2b_it_elm_bf16.safetensors
+
+  - name: qwen-image-vae
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Krea-2
+      filename: vae/qwen_image_vae.safetensors

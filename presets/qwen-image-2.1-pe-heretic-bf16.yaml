@@ -1,0 +1,39 @@
+version: 1
+name: qwen-image-2.1-pe-heretic-bf16
+
+# Qwen-Image-2.1 Prompt Enhancer (PE) — HERETIC (refusal-ablated / abliterated)
+# BF16 versions, both T2I and I2I prompt rewriters.
+#
+# Drop-in replacement for the stock HarleyWang bf16 builds installed by
+# preset qwen-image-2.1-pe-bf16.yaml — README states the only difference is
+# the abliteration. Same weights as darrellbest' safetensors releases,
+# merged from their shards (760 tensors, nothing renamed or quantized).
+#
+# Source: darrellbest/Qwen-Image-2.1-PE-Heretic-ComfyUI
+#   qwen_image_2.1_pe_t2i_heretic_bf16  18,819,722,416 bytes (per HF API)
+#   qwen_image_2.1_pe_i2i_heretic_bf16  18,819,722,416 bytes
+# Repo also ships system_prompt_{t2i,i2i}.txt — the prompt-enhancer node
+# ships stock ones, which apply unchanged.
+#
+# Provenance: Qwen/Qwen-Image-2.1-PE-{T2I,I2I} -> darrellbest Heretic ->
+# this ComfyUI merge. ⚠️ Very new repo (5 likes, 0 downloads at 2026-09-26) —
+# earliest adopter territory, no community validation yet.
+#
+# NOTE: filename differs from stock by `_heretic` — re-select in the
+# CLIPLoader widget (type=qwen_image) after install.
+# License: Qwen Research License (non-commercial research/evaluation only).
+
+models:
+  - name: qwen-image-2.1-pe-t2i-heretic-bf16
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: darrellbest/Qwen-Image-2.1-PE-Heretic-ComfyUI
+      filename: qwen_image_2.1_pe_t2i_heretic_bf16.safetensors
+
+  - name: qwen-image-2.1-pe-i2i-heretic-bf16
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: darrellbest/Qwen-Image-2.1-PE-Heretic-ComfyUI
+      filename: qwen_image_2.1_pe_i2i_heretic_bf16.safetensors

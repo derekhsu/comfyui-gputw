@@ -1,0 +1,38 @@
+version: 1
+name: qwen-image-2.1-pe-heretic-fp8
+
+# Qwen-Image-2.1 Prompt Enhancer (PE) — HERETIC (refusal-ablated) FP8
+# (float8_e4m3fn) versions, both T2I and I2I prompt rewriters.
+#
+# Plain cast, NOT scaled/calibrated FP8: the 358 linear weight matrices are
+# cast to float8_e4m3fn; embeddings, lm_head, patch/position embeddings and
+# all 1-D tensors stay bf16. Mean error on cast weights 4.8%. Upstream
+# checked a valid rewrite with the same aspect ratio (398 vs 472 words on
+# one prompt) — README advises falling back to bf16 if you see drift.
+#
+# Source: darrellbest/Qwen-Image-2.1-PE-Heretic-ComfyUI (same repo as
+# preset qwen-image-2.1-pe-heretic-bf16.yaml)
+#   qwen_image_2.1_pe_t2i_heretic_fp8_e4m3fn  11.45 GB (per HF API)
+#   qwen_image_2.1_pe_i2i_heretic_fp8_e4m3fn  11.45 GB
+#
+# Provenance: Qwen/Qwen-Image-2.1-PE-{T2I,I2I} -> darrellbest Heretic ->
+# FP8 cast. ⚠️ Very new repo (5 likes, 0 downloads at 2026-09-26).
+#
+# NOTE: filename differs from stock by `_heretic_fp8_e4m3fn` — re-select in
+# the CLIPLoader widget (type=qwen_image) after install.
+# License: Qwen Research License (non-commercial research/evaluation only).
+
+models:
+  - name: qwen-image-2.1-pe-t2i-heretic-fp8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: darrellbest/Qwen-Image-2.1-PE-Heretic-ComfyUI
+      filename: qwen_image_2.1_pe_t2i_heretic_fp8_e4m3fn.safetensors
+
+  - name: qwen-image-2.1-pe-i2i-heretic-fp8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: darrellbest/Qwen-Image-2.1-PE-Heretic-ComfyUI
+      filename: qwen_image_2.1_pe_i2i_heretic_fp8_e4m3fn.safetensors

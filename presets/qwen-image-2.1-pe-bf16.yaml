@@ -1,0 +1,45 @@
+version: 1
+name: qwen-image-2.1-pe-bf16
+
+# Qwen-Image-2.1 Prompt Enhancer (PE) — BF16 versions of the two models
+# referenced by workflows/qwen_image_21/Qwen Image 2.1多功能工作流 (Copy) (1).json
+# (CLIPLoader nodes 104 / 98, which ship with int8_convrot weights):
+#
+#   node 104  qwen3.5_qwen_image_2.1_pe_t2i.int8_convrot  <- t2i prompt rewriter
+#   node  98  qwen3.5_qwen_image_2.1_pe_i2i.int8_convrot  <- i2i prompt rewriter
+#
+# These are NOT the image-generation text encoder (that is qwen3vl_8b_*).
+# Both PE models are fine-tuned Qwen3.5-VL 9B prompt-rewriting models:
+#   - T2I: turns a brief request (any language) into a detailed English
+#     prompt + recommended aspect ratio ({"rewritten_prompt", "wh_ratio"})
+#   - I2I: turns a vague editing instruction + input image(s) into a precise
+#     editing prompt ({"rewritten_prompt", "wh_ratio"|"ratio_follow"})
+#
+# Source: HarleyWang/Qwen-Image-2.1-PE-ComfyUI — community single-file BF16
+# merges of the official 4-shard Qwen/Qwen-Image-2.1-PE-T2I and
+# Qwen/Qwen-Image-2.1-PE-I2I checkpoints (README: merge-only, no tensor
+# transformation). 18.82 GB each. Official bf16 exists only in transformers
+# sharded form; Comfy-Org ships only int8_convrot.
+#
+# NOTE: file names differ from the workflow's baked int8 names
+# (qwen3.5_qwen_image_2.1_pe_*.int8_convrot.safetensors) — after install,
+# re-select qwen_image_2.1_pe_{t2i,i2i}_bf16.safetensors in the CLIPLoader
+# widgets, or keep both files and switch per run.
+#
+# License: Qwen Research License (non-commercial research/evaluation only),
+# same as base Qwen-Image-2.1.
+
+models:
+  - name: qwen-image-2.1-pe-t2i-bf16
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: HarleyWang/Qwen-Image-2.1-PE-ComfyUI
+      filename: qwen_image_2.1_pe_t2i_bf16.safetensors
+
+  - name: qwen-image-2.1-pe-i2i-bf16
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: HarleyWang/Qwen-Image-2.1-PE-ComfyUI
+      filename: qwen_image_2.1_pe_i2i_bf16.safetensors

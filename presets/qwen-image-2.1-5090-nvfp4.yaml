@@ -1,0 +1,45 @@
+version: 1
+name: qwen-image-2.1-5090-nvfp4
+
+# NVFP4 variant of qwen-image-2.1-5090.yaml (RTX 5090, Blackwell sm_120).
+# Community conversion by BennyDaBall from the official Comfy-Org BF16
+# package (huggingface.co/BennyDaBall/Qwen-Image-2.1-NVFP4): diffusion
+# model AND Qwen3-VL 8B text encoder quantised to NVFP4; vision tower,
+# embeddings, output head and VAE stay BF16. Author states RTX 5090
+# validation; ~12.42GB total vs 32.44GB for the bf16 preset — half the
+# download and much lighter VRAM (the bf16 preset's native 2K/4MP run on
+# 32GB was flagged unverified by its author; NVFP4 is the mitigation).
+#
+# Requires ComfyUI v0.37.0+ (same as the bf16 preset) and the cu130
+# image variant: NVFP4 loading goes through the comfy-kitchen cuda
+# backend baked into vast-cu130 (comfy-kitchen 0.2.35 present).
+# The repo also ships .manifest.json sidecars next to each quant file —
+# provenance/reproduction metadata only; ComfyUI loads the safetensors
+# directly and does not read them (grep of comfy core: no references).
+#
+# VAE entry is byte-identical to qwen-image-2.1-5090.yaml's VAE
+# (same size as Comfy-Org's), so comfy-models skips it when the bf16
+# preset already ran. Both presets can coexist; switch in the loader.
+# License: Qwen Research License (non-commercial), same as official 2.1.
+
+models:
+  - name: qwen-image-2.1-nvfp4
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: BennyDaBall/Qwen-Image-2.1-NVFP4
+      filename: diffusion_models/qwen_image_2.1_nvfp4.safetensors
+
+  - name: qwen3vl-8b-nvfp4
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: BennyDaBall/Qwen-Image-2.1-NVFP4
+      filename: text_encoders/qwen3vl_8b_nvfp4.safetensors
+
+  - name: qwen-image-2.1-vae-bf16
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: BennyDaBall/Qwen-Image-2.1-NVFP4
+      filename: vae/qwen_image_2.1_vae_bf16.safetensors

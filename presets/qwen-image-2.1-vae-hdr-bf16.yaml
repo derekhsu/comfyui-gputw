@@ -1,0 +1,32 @@
+version: 1
+name: qwen-image-2.1-vae-hdr-bf16
+
+# Qwen Image 2.1 HDR VAE — fine-tuned autoencoder for RGBA/HDR-oriented
+# reconstruction (uploader claims +34% color volume, +50% edge density,
+# 2x sharpness, +20% saturation; SSIM 0.944 vs 0.958 stock VAE, i.e.
+# enhancement over fidelity). Aimed at the stock VAE's known checkerboard
+# / mid-tone noise weakness.
+#
+# Source: civitai.red model 2955671, version 3347977, **bf16 variant**
+# (file id 3235042, ~644MB). The version also ships fp16 (id 3235043,
+# which Civitai marks primary/"Best match") and fp32 (id 3235022) —
+# pinned explicitly via `file:` so the CLI does not grab the fp16 one.
+#
+# ⚠️ Author's own note on the page: weights are in diffusers format
+# (works with `diffusers import QwenImage21Pipeline`), "currently
+# support comfy-ui is questionable". Downloading is fine, but expect
+# two possible snags after install:
+#   1. Civitai model type is "Checkpoint", so `civitai download
+#      --layout comfyui` may land the file in models/checkpoints/
+#      instead of models/vae/ — move it into models/vae/ if so.
+#   2. Diffusers-layout AutoencoderKL keys may not load in ComfyUI's
+#      VAELoader — needs a real load/decode smoke test before trusting.
+# License: Qwen Research terms (non-commercial), same as base model.
+
+models:
+  - name: qwen-image-2.1-vae-hdr-bf16
+    type: vae
+    source:
+      provider: civitai
+      model_version_id: 3347977
+      file: 3235042

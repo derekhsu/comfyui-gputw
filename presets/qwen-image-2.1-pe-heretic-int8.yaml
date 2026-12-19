@@ -1,0 +1,40 @@
+version: 1
+name: qwen-image-2.1-pe-heretic-int8
+
+# Qwen-Image-2.1 Prompt Enhancer (PE) — HERETIC (refusal-ablated) INT8
+# ConvRot versions, both T2I and I2I prompt rewriters. Same size/format as
+# the official Comfy-Org int8 builds (preset qwen-image-2.1-pe-int8.yaml),
+# just with the Heretic ablation applied upstream.
+#
+# Converted with Comfy-Org's comfy-model-tools (quant_int8_convrot) — no
+# additional abliteration/fine-tuning in this repo.
+#
+# Provenance (documented with source revisions in the README):
+#   Qwen/Qwen-Image-2.1-PE-T2I -> pottokao/...-PE-T2I-Heretic (rev 96e92081)
+#                              -> this INT8 ConvRot conversion
+#   Qwen/Qwen-Image-2.1-PE-I2I -> darrellbest/...-PE-I2I-Heretic (rev 915c4c14)
+#                              -> this INT8 ConvRot conversion
+#
+# Source: Adahm/PE-Heretic-INT8-ConvRot-for-Qwen-Image-2.1
+#   qwen3.5_9b_qwen_image_2.1_pe_t2i_heretic.int8_convrot  9,471,072,252 bytes
+#   qwen3.5_9b_qwen_image_2.1_pe_i2i_heretic.int8_convrot  9,471,072,252 bytes
+# Filenames follow the official Comfy-Org naming (qwen3.5_9b_ prefix), so
+# they sit alongside the stock int8 files in the CLIPLoader dropdown.
+# Repo also ships "system prompts/{t2i,i2i}/system_prompt.txt".
+#
+# License: Qwen Research License (non-commercial research/evaluation only).
+
+models:
+  - name: qwen-image-2.1-pe-t2i-heretic-int8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Adahm/PE-Heretic-INT8-ConvRot-for-Qwen-Image-2.1
+      filename: qwen3.5_9b_qwen_image_2.1_pe_t2i_heretic.int8_convrot.safetensors
+
+  - name: qwen-image-2.1-pe-i2i-heretic-int8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Adahm/PE-Heretic-INT8-ConvRot-for-Qwen-Image-2.1
+      filename: qwen3.5_9b_qwen_image_2.1_pe_i2i_heretic.int8_convrot.safetensors

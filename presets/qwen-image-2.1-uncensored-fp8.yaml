@@ -1,0 +1,39 @@
+version: 1
+name: qwen-image-2.1-uncensored-fp8
+# Qwen-Image-2.1 — Uncensored diffusion (FP8) + Heretic text encoder (FP8)。
+# VAE 沿用既有 Comfy-Org 檔: vae/qwen_image_2.1_vae_bf16.safetensors 676 MB
+# （已安裝於 /opt/comfyui/models/vae/，不在本 preset 重複下載）。
+#
+# 1) diffusion — abenzerps/Qwen-Image-2.1-Uncensored-GGUF
+#   qwen-image-2.1-UC-fp8.safetensors = 7,116,818,183 bytes (7.12 GB, HF API)
+#   repo 名稱有 GGUF，但同時提供 safetensors / MLX 版本。
+#   ⚠️ repo 的 SHA256SUMS 未列出 fp8 / int8_convrot 兩個 safetensors，
+#      下載後只能用 HF API byte 數核對，無 upstream sha256 可比。
+#   同 repo 其他檔（未收進本 preset）: UC-int8_convrot 7.26 GB、
+#   UC-BF16.gguf 14.23 GB（GGUF 需 ComfyUI-GGUF，已裝）。
+#   來源基座 Qwen/Qwen-Image-2.1 (quantized)；License: Qwen Research License。
+#   套用後在 UNETLoader 重選 qwen-image-2.1-UC-fp8.safetensors。
+#
+# 2) text encoder — pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-GGUF
+#   qwen3vl_8b_fp8_heretic.safetensors = 9,343,905,176 bytes (9.34 GB, HF API)
+#   Qwen3-VL 8B TE 的 refusal-ablated (Heretic) 版，配上面的 uncensored DiT。
+#   repo 無 SHA256SUMS → 同樣只以 byte 數核對。License: Apache-2.0 (repo tags)。
+#   同 repo 其他檔: bf16 17.53 GB、Q4_K_M 5.03 GB、Q6_K 6.88 GB、Q8_0 8.71 GB。
+#   ⚠️ 檔名不同於 Comfy-Org 的 qwen3vl_8b_bf16 —— 在 CLIPLoader (type=qwen_image)
+#      重選 qwen3vl_8b_fp8_heretic.safetensors。
+#
+# 對照: PE (prompt enhancer) 的 heretic 系列是另一組檔案
+# (qwen_image_2.1_pe_*_heretic_*，屬 T2I/I2I prompt 改寫器)，勿與此 TE 混淆。
+models:
+  - name: qwen-image-2.1-UC-fp8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: abenzerps/Qwen-Image-2.1-Uncensored-GGUF
+      filename: qwen-image-2.1-UC-fp8.safetensors
+  - name: qwen3vl-8b-fp8-heretic
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-GGUF
+      filename: qwen3vl_8b_fp8_heretic.safetensors

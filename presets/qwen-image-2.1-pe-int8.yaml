@@ -1,0 +1,43 @@
+version: 1
+name: qwen-image-2.1-pe-int8
+
+# Qwen-Image-2.1 Prompt Enhancer (PE) — OFFICIAL int8 ConvRot versions of
+# the two prompt-rewriting models used by
+# workflows/qwen_image_21/Qwen Image 2.1多功能工作流 (Copy) (1).json
+# (CLIPLoader nodes 104 / 98):
+#
+#   node 104  qwen3.5_qwen_image_2.1_pe_t2i.int8_convrot  <- t2i prompt rewriter
+#   node  98  qwen3.5_qwen_image_2.1_pe_i2i.int8_convrot  <- i2i prompt rewriter
+#
+# These match the workflow's BAKED widget values, except Comfy-Org renamed
+# the files ~2026-09-24 (qwen3.5_qwen_image_2.1_pe_* -> qwen3.5_9b_qwen_image_2.1_pe_*),
+# so the CLIPLoader dropdown will show the `qwen3.5_9b_` names below.
+#
+# Source: Comfy-Org/Qwen-Image-2.1 (official ComfyUI repackaging), single-file
+# int8 ConvRot quantization, 9.47 GB each. Original bf16 lives only in the
+# transformers-sharded Qwen/Qwen-Image-2.1-PE-T2I and -PE-I2I repos; the BF16
+# single-file merge is covered by preset qwen-image-2.1-pe-bf16.yaml.
+#
+# Both PE models are fine-tuned Qwen3.5-VL 9B prompt rewriters — NOT the
+# image-generation text encoder (qwen3vl_8b_*):
+#   - T2I: brief request (any language) -> detailed English prompt + wh_ratio
+#   - I2I: vague editing instruction + input image(s) -> precise editing
+#     prompt (wh_ratio or ratio_follow)
+# Used with the TextGenerate node / CLIPLoader type=qwen_image.
+#
+# License: Qwen Research License (non-commercial research/evaluation only).
+
+models:
+  - name: qwen-image-2.1-pe-t2i-int8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Qwen-Image-2.1
+      filename: text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+
+  - name: qwen-image-2.1-pe-i2i-int8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Qwen-Image-2.1
+      filename: text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors

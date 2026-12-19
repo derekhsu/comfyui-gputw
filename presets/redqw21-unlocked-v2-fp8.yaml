@@ -1,0 +1,18 @@
+version: 1
+name: redqw21-unlocked-v2-fp8
+
+# REDQW21 UNLOCKED v2 fp8 diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/REDQW21-UNLOCKED-v2-FP8-ComfyMCP-builtwithqwen.safetensors
+# File: 7,116,801,326 bytes (6.63 GiB).
+# Source: Civitai model 452459, version 3370753 ("REDQW21 v2 TI2I"),
+#         numeric file id 3258921, SHA256
+#         0EFB5AEB2B372025042E320C2E35C66EC6681EF54AD5DE88A652AB19CC63AD92.
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN.
+
+models:
+  - name: redqw21-unlocked-v2-fp8
+    type: diffusion_model
+    source:
+      provider: civitai
+      model_version_id: 3370753
+      file: 3258921
