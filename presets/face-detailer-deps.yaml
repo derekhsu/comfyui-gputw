@@ -1,0 +1,26 @@
+# Face Detailer runtime detection weights (Impact Pack / Impact Subpack).
+#
+# Supplies the two files a Face Detailer workflow needs that are NOT on
+# HuggingFace or Civitai, via the generic `url` provider:
+# - YOLO face bbox model -> models/ultralytics/bbox/ (UltralyticsDetectorProvider)
+# - SAM ViT-B checkpoint  -> models/sams/ (SAMLoader / FaceDetailer mask refinement)
+#
+# - yolov12l-face.pt, 53,504,641 bytes, from
+#   praysimanjuntak/yolov12face (community WiderFace-trained YOLOv12l release v1.0.0).
+#   License: unconfirmed (community release, no LICENSE file in the repo).
+# - sam_vit_b_01ec64.pth, 375,042,383 bytes, from Meta's Segment Anything
+#   (https://dl.fbaipublicfiles.com/segment_anything/). The SAM project is
+#   Apache-2.0; Impact Pack itself auto-downloads this same file on install.
+version: 1
+name: face-detailer-deps
+models:
+  - name: yolov12l-face.pt
+    type: ultralytics_bbox
+    source:
+      provider: url
+      url: https://github.com/praysimanjuntak/yolov12face/releases/download/v1.0.0/yolov12l-face.pt
+  - name: sam_vit_b_01ec64.pth
+    type: sams
+    source:
+      provider: url
+      url: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth

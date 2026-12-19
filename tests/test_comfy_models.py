@@ -170,6 +170,63 @@ class InstallTests(unittest.TestCase):
             self.assertFalse((models_dir / ".comfy-models-staging").exists())
 
 
+class UrlProviderTests(unittest.TestCase):
+    SHA = "ab" * 32
+
+    def preset(self, url="https://example.com/f.pt", sha256=None, type_="ultralytics_bbox"):
+        source = {"provider": "url", "url": url}
+        if sha256:
+            source["sha256"] = sha256
+        return {
+            "version": 1,
+            "name": "url-example",
+            "models": [{"name": "face.pt", "type": type_, "source": source}],
+        }
+
+    def test_url_maps_type_directory(self):
+        model = comfy_models.validate_preset(self.preset())[0]
+        self.assertEqual(model.destination_directory, "ultralytics/bbox")
+
+    def test_url_requires_https(self):
+        with self.assertRaises(comfy_models.PresetError):
+            comfy_models.validate_preset(self.preset(url="http://example.com/f.pt"))
+
+    def test_url_rejects_bad_sha256(self):
+        with self.assertRaises(comfy_models.PresetError):
+            comfy_models.validate_preset(self.preset(sha256="zz"))
+
+    def test_url_download_moves_staged_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            models_dir = Path(temporary) / "models"
+
+            def runner(command):
+                self.assertEqual(command[0], "curl")
+                Path(command[command.index("-o") + 1]).write_text("model")
+
+            comfy_models.install_models(
+                self.preset(), models_dir, dry_run=False, force=False, runner=runner
+            )
+            dest = models_dir / "ultralytics" / "bbox" / "face.pt"
+            self.assertEqual(dest.read_text(), "model")
+
+    def test_url_sha256_mismatch_leaves_no_destination(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            models_dir = Path(temporary) / "models"
+
+            def runner(command):
+                Path(command[command.index("-o") + 1]).write_text("model")
+
+            with self.assertRaises(comfy_models.PresetError):
+                comfy_models.install_models(
+                    self.preset(sha256=self.SHA),
+                    models_dir,
+                    dry_run=False,
+                    force=False,
+                    runner=runner,
+                )
+            self.assertFalse((models_dir / "ultralytics" / "bbox" / "face.pt").exists())
+
+
 class EnvironmentTests(unittest.TestCase):
     def test_provider_environment_imports_missing_pid1_secrets(self):
         with tempfile.NamedTemporaryFile() as environ_file:

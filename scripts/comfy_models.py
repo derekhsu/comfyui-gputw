@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -25,6 +26,9 @@ TYPE_DIRECTORIES = {
     "seedvr2": "SEEDVR2",
     "clip_vision": "clip_vision",
     "background_removal": "background_removal",
+    "ultralytics_bbox": "ultralytics/bbox",
+    "ultralytics_segm": "ultralytics/segm",
+    "sams": "sams",
 }
 
 PID1_SECRET_VARS = (
@@ -50,6 +54,8 @@ class Model:
     revision: str | None = None
     model_version_id: str | None = None
     file: str | int | None = None
+    url: str | None = None
+    sha256: str | None = None
 
     @property
     def destination_filename(self) -> str | None:
@@ -114,6 +120,25 @@ def validate_model(raw: object, index: int) -> Model:
             revision=revision,
         )
 
+    if provider == "url":
+        url = require_non_empty(source.get("url"), "url source url").strip()
+        if not url.startswith("https://"):
+            raise PresetError("url provider requires an https:// URL")
+        sha256 = source.get("sha256")
+        if sha256 is not None:
+            if not isinstance(sha256, str) or not sha256.strip():
+                raise PresetError("url sha256 must be a non-empty string")
+            sha256 = sha256.strip().lower()
+            if len(sha256) != 64 or any(c not in "0123456789abcdef" for c in sha256):
+                raise PresetError("url sha256 must be a 64-char hex digest")
+        return Model(
+            name=name,
+            provider=provider,
+            destination_directory=TYPE_DIRECTORIES[model_type],
+            url=url,
+            sha256=sha256,
+        )
+
     if provider == "civitai":
         version_id = source.get("model_version_id")
         if (
@@ -159,8 +184,23 @@ def plan_download(
             staged_source=Path(staging_dir) / PurePosixPath(model.filename),
         )
 
-    if models_dir.name != "models":
-        raise PresetError("Civitai requires --models-dir to end in 'models'")
+    if model.provider == "url":
+        # The preset `name` is the destination filename; the download lands in
+        # staging first so a failed transfer never leaves a partial file at
+        # the destination (same guarantee as the huggingface flow).
+        # (validate_model guarantees url is set and install_models always
+        # passes a staging dir for this provider.)
+        assert staging_dir is not None and model.url is not None
+        staged_file = Path(staging_dir) / model.name
+        return DownloadPlan(
+            command=["curl", "-fL", "-o", str(staged_file), model.url],
+            destination=models_dir / model.destination_directory / model.name,
+            staged_source=staged_file,
+        )
+
+    if model.provider == "civitai":
+        if models_dir.name != "models":
+            raise PresetError("Civitai requires --models-dir to end in 'models'")
     command = [
         "civitai",
         "download",
@@ -177,6 +217,16 @@ def plan_download(
         destination=None,
         staged_source=None,
     )
+
+
+def verify_sha256(path: Path, expected: str, name: str) -> None:
+    """Verify a staged download against its expected hex digest."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != expected:
+        raise PresetError(f"sha256 mismatch for {name}: {path}")
 
 
 def load_preset(path: Path | str) -> object:
@@ -370,7 +420,7 @@ def install_models(
     plans: list[tuple[Model, DownloadPlan]] = []
 
     for model in models:
-        staging_dir = staging_root / model.name if model.provider == "huggingface" else None
+        staging_dir = staging_root / model.name if model.provider in ("huggingface", "url") else None
         plan = plan_download(model, models_dir, staging_dir)
         if plan.destination and plan.destination.exists() and not force:
             print(f"skip {model.name}: {plan.destination} already exists")
@@ -388,6 +438,10 @@ def install_models(
         for model, plan in plans:
             if plan.destination:
                 plan.destination.parent.mkdir(parents=True, exist_ok=True)
+            if plan.staged_source and model.provider == "url":
+                # curl (url provider) does not create parent dirs, unlike
+                # `hf download --local-dir`.
+                plan.staged_source.parent.mkdir(parents=True, exist_ok=True)
             print(f"install {model.name}: {' '.join(plan.command)}")
             runner(plan.command)
             if plan.staged_source:
@@ -395,6 +449,8 @@ def install_models(
                     raise PresetError(
                         f"downloaded file missing for {model.name}: {plan.staged_source}"
                     )
+                if model.sha256:
+                    verify_sha256(plan.staged_source, model.sha256, model.name)
                 shutil.move(str(plan.staged_source), str(plan.destination))
             if model.provider == "civitai" and sidecar:
                 install_civitai_sidecar(model, models_dir, dry_run=False)
