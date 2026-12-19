@@ -1,0 +1,18 @@
+version: 1
+name: noctq-anime-v1-fp16
+
+# Noct Q Anime V1 fp16 checkpoint (single-file preset).
+# Remote H200 placement: models/checkpoints/NoctQA_V1_fp16.safetensors
+# File: 14,230,280,400 bytes (13.25 GiB).
+# Source: Civitai model 2967534, version 3362444 ("V1.0"),
+#         numeric file id 3250341, SHA256
+#         75F8E3CEBF0BCCBD03B20C747115C3EEB3D123F0955923C6F45B5593850ECA4A.
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN.
+
+models:
+  - name: noctq-anime-v1-fp16
+    type: checkpoint
+    source:
+      provider: civitai
+      model_version_id: 3362444
+      file: 3250341

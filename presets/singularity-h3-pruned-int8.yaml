@@ -1,0 +1,14 @@
+version: 1
+name: singularity-h3-pruned-int8
+
+# WarmBloodAban MiniMax-H3 Singularity v1.3 pruned INT8 (21.0GB) — same fusion
+# checkpoint as singularity-h3-int8.yaml, pruned. Single file replaces both
+# official bf16 UNETs. apache-2.0. Wiki: models/warmbloodaban-minimax-h3_singularity.md
+
+models:
+  - name: minimax-h3-singularity-ref2va-pruned-v13-int8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: WarmBloodAban/Minimax-h3_Singularity
+      filename: Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors

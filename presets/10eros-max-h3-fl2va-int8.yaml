@@ -1,0 +1,16 @@
+version: 1
+name: 10eros-max-h3-fl2va-int8
+
+# 10Eros Max H3 fl2va pruned INT8 ConvRot diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/10Eros_Max_h3_fl2va_pruned_int8_convrot.safetensors
+# File: 20,970,379,616 bytes (19.53 GiB).
+# Source: Hugging Face cicalooo/Minimax-H3-INT8-converts. Exact size matches
+#         the H200 file; the RunningHubAI mirror has a different byte size.
+
+models:
+  - name: 10eros-max-h3-fl2va-int8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: cicalooo/Minimax-H3-INT8-converts
+      filename: 10Eros_Max_h3_fl2va_pruned_int8_convrot.safetensors

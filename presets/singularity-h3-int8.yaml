@@ -1,0 +1,16 @@
+version: 1
+name: singularity-h3-int8
+
+# WarmBloodAban MiniMax-H3 Singularity v1.3 INT8 (34.0GB) — full fusion
+# checkpoint (ref/fl/b25-49 merged + finetune). Single file replaces both
+# official bf16 UNETs (fl2va + ref2va); load the same file in both UNETLoaders
+# or run one branch only. apache-2.0. TE/VAE/LoRAs unchanged (see
+# minimax-h3-cinematic-h200.yaml). Wiki: models/warmbloodaban-minimax-h3_singularity.md
+
+models:
+  - name: minimax-h3-singularity-ref2va-v13-int8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: WarmBloodAban/Minimax-h3_Singularity
+      filename: Minimax-h3_Singularity_ref2va_v1.3_int8.safetensors

@@ -1,0 +1,25 @@
+version: 1
+name: minimax-h3-pruned-fp8
+
+# Official MiniMax H3 pruned fp8_scaled fl2va + ref2va diffusion models.
+# Remote H200 placement:
+#   models/diffusion_models/minimax_h3_fl2va_pruned_fp8_scaled.safetensors
+#   models/diffusion_models/minimax_h3_ref2va_pruned_fp8_scaled.safetensors
+# Each file: 20,958,205,608 bytes (19.52 GiB).
+# Source: Hugging Face Comfy-Org/MiniMax-H3.
+# Diffusion-only preset; TE/VAE are intentionally not duplicated here.
+
+models:
+  - name: minimax-h3-fl2va-pruned-fp8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: diffusion_models/minimax_h3_fl2va_pruned_fp8_scaled.safetensors
+
+  - name: minimax-h3-ref2va-pruned-fp8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: diffusion_models/minimax_h3_ref2va_pruned_fp8_scaled.safetensors

@@ -1,0 +1,99 @@
+version: 1
+name: minimax-h3-cinematic-h200
+
+# MiniMax H3 "Cinematic" all-in-one workflow stack for H200 (sm_90, 141GB HBM3e).
+# Companion to workflows/MiniMax H3/Minimax H3 Cinematic Version.json
+# (Civitai luckyboy2026 model 2906001, Cinematic Version 3343002).
+#
+# Plan B choices vs the workflow's shipped defaults (consumer-GPU oriented):
+#   - Diffusion: official Comfy-Org pruned bf16 (fl2va + ref2va separately)
+#     instead of the smhfacct merged hybrid int8. H200 has the VRAM for full
+#     bf16 quality; each run only stages one of the two UNETs (~40GB).
+#     NOTE: edit the workflow's two UNETLoader widgets to these filenames.
+#   - Text encoder: int8_convrot (27.1GB) — NOT the NVFP4-AWQ build in the
+#     workflow (NVFP4 is a Blackwell sm_120 format; on Hopper it only
+#     dequantizes with no speedup). bf16 (51.5GB) fits too if peak VRAM allows.
+#   - Video VAE: fp16 (5.2GB) instead of int8_convrot — exact precision, and
+#     ComfyUI PR #16187 fused VAE kernels accelerate the fp16 path.
+#
+# Requires the two custom nodes added 2026-10-08:
+#   smthemex/ComfyUI_UniBlockSwap, LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler
+# Total download ≈ 114GB. Peak VRAM ≈ 75-85GB (single UNET + int8 TE).
+
+models:
+  # --- core (HuggingFace) ---
+  - name: minimax-h3-fl2va-pruned-bf16
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: diffusion_models/minimax_h3_fl2va_pruned_bf16.safetensors
+
+  - name: minimax-h3-ref2va-pruned-bf16
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: diffusion_models/minimax_h3_ref2va_pruned_bf16.safetensors
+
+  - name: qwen3vl-32b-minimax-h3-int8-convrot
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors
+
+  - name: minimax-h3-video-vae-fp16
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: vae/minimax_h3_video_vae_fp16.safetensors
+
+  - name: minimax-h3-audio-vae-fp32
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3
+      filename: vae/minimax_h3_audio_vae_fp32.safetensors
+
+  # --- latent upscaler (node registers models/latent_upscale_models/ itself) ---
+  # comfy_models.py has no latent_upscale_model type; download to upscale_models
+  # then move: models/upscale_models/ -> models/latent_upscale_models/
+  - name: minimax-h3-latent-upscaler-3d-fp32
+    type: upscale_model
+    source:
+      provider: huggingface
+      repo_id: LBH-123-AI/Minimax_h3_latent_Upscaler
+      filename: minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_fp32.pth
+
+  # --- LoRA stack ---
+  - name: lightx2v-hybrid-4to8step-turbo-r48
+    type: lora
+    source:
+      provider: huggingface
+      repo_id: TenStrip/MinimaxH3-Turbo_Shenanigans
+      filename: lightx2v_hybrid-4to8step-Turbo_r48.safetensors
+
+  - name: mysticxxx-mmh3-v1
+    type: lora
+    source:
+      provider: huggingface
+      repo_id: noname1992/loras
+      filename: MysticXXX_MMH3-V1.safetensors
+
+  # Civitai — the two cinematic LoRAs. Downloaded filenames differ from what the
+  # workflow expects; rename after install (see notes below).
+  - name: cinema-mh3-v02   # workflow expects: Cinema-MH3-V02_000010000.safetensors
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3278719
+      file: "Cinema-MH3-V02_000010000.safetensors"
+
+  - name: dianyinggan-lora-v10   # workflow expects: 电影感loraV1.0正式版.safetensors
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3325658
+      file: "电影感loraV1.0正式版_剪枝与非剪枝通用.safetensors"

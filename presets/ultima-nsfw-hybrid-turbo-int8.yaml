@@ -1,0 +1,19 @@
+version: 1
+name: ultima-nsfw-hybrid-turbo-int8
+
+# Ultima NSFW Hybrid pruned Turbo INT8 ConvRot diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/Ultima NSFW Hybrid pruned Turbo int8-convrot_.safetensors
+# File: 20,967,647,456 bytes (19.53 GiB).
+# Source: Civitai model 3047487, version 3464837 ("Level 99"),
+#         numeric file id 3368014, SHA256
+#         F102EBB6AD3CB93E44ECE2A7EBB95CB1E3E8AC95B33C3D512B522F339663355F.
+# This preset records only the diffusion model; companion TE/VAE files are not included.
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN.
+
+models:
+  - name: ultima-nsfw-hybrid-turbo-int8
+    type: diffusion_model
+    source:
+      provider: civitai
+      model_version_id: 3464837
+      file: 3368014

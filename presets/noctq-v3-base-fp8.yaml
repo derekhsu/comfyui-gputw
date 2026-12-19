@@ -1,0 +1,20 @@
+version: 1
+name: noctq-v3-base-fp8
+
+# Noct Q V3 Base fp8 diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/NoctQ_V3_base_fp8.safetensors
+# Civitai labels the parent model as a Checkpoint, but the remote ComfyUI
+# layout uses it as a diffusion model.
+# File: 7,250,959,208 bytes (6.75 GiB).
+# Source: Civitai model 2958896, version 3356931 ("V3.0 Base"),
+#         numeric file id 3244554, SHA256
+#         372CA827C4CE449F88CBB1D1CB72124F95C85B249AD85DD9C3338D45B39E6157.
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN.
+
+models:
+  - name: noctq-v3-base-fp8
+    type: diffusion_model
+    source:
+      provider: civitai
+      model_version_id: 3356931
+      file: 3244554

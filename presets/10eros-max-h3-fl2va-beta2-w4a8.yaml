@@ -1,0 +1,16 @@
+version: 1
+name: 10eros-max-h3-fl2va-beta2-w4a8
+
+# 10Eros Max H3 fl2va beta2 pruned W4A8 diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/10Eros_Max_h3_fl2va_beta2_pruned_w4a8.safetensors
+# File: 12,538,085,848 bytes (11.68 GiB).
+# Source: Hugging Face Kutches/minmax. This is the only public exact-file
+#         mirror found for the beta2 W4A8 build.
+
+models:
+  - name: 10eros-max-h3-fl2va-beta2-w4a8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Kutches/minmax
+      filename: 10Eros_Max_h3_fl2va_beta2_pruned_w4a8.safetensors

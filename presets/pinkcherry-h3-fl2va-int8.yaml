@@ -1,0 +1,17 @@
+version: 1
+name: pinkcherry-h3-fl2va-int8
+
+# PinkCherry H3 fl2va pruned INT8 ConvRot diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/PinkCherry_h3_fl2va_pruned_int8_convrot.safetensors
+# File: 20,970,379,616 bytes (19.53 GiB).
+# Source: Hugging Face cicalooo/Minimax-H3-INT8-converts.
+# Note: Civitai's PinkCherry beta file has the same byte size but a different
+#       filename; this preset uses the exact filename present on the H200.
+
+models:
+  - name: pinkcherry-h3-fl2va-int8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: cicalooo/Minimax-H3-INT8-converts
+      filename: PinkCherry_h3_fl2va_pruned_int8_convrot.safetensors

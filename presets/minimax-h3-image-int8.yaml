@@ -1,0 +1,16 @@
+version: 1
+name: minimax-h3-image-int8
+
+# Official MiniMax H3 Image pruned INT8 ConvRot diffusion model (single-file preset).
+# Remote H200 placement: models/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors
+# File: 20,979,314,802 bytes (19.54 GiB).
+# Source: Hugging Face Comfy-Org/MiniMax-H3-Image.
+# Diffusion-only preset; TE/VAE are intentionally not duplicated here.
+
+models:
+  - name: minimax-h3-image-int8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/MiniMax-H3-Image
+      filename: diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors
