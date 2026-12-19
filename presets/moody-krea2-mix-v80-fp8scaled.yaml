@@ -1,0 +1,31 @@
+version: 1
+name: moody-krea2-mix-v80-fp8scaled
+
+# Moody Krea 2 Mix V8.0 fp8_scaled diffusion model (single-file preset).
+#
+# Purpose: V8.0 general-purpose checkpoint in fp8_scaled quantization —
+#          better quality than plain fp8 at ~half the bf16 size. Pairs with
+#          any Krea-2 TE/VAE stack (e.g. qwen3vl fp8_scaled TE + Wan 2.1 VAE
+#          from krea2-fp8-wanvae.yaml); TE/VAE entries are intentionally NOT
+#          duplicated here so shared files auto-skip on install.
+# Diff vs existing presets: moody-krea2-mix-v70-int8.yaml is V7.0 int8
+#          (version 3209007, file 3090690); this is V8.0 fp8_scaled
+#          (version 3327123, file 3213091). Same shape as the v70 preset.
+# File: 13,141,769,512 bytes (12.24 GiB; page shows "12.24 GB").
+# Source: Civitai model 2731187, version 3327123 ("V8.0 BF16 & FP8"),
+#          numeric file id 3213091 (fp=fp8_scaled, format=SafeTensor,
+#          SHA256 8A3D656F4B...F30A). Author-side quantization of the V8.0
+#          bf16 base (file 3213084, AutoV2 939A2272BC); no community repack.
+# Hardware: fp8_scaled needs fp8-capable GPU (Ada sm_89+ / Hopper / Blackwell,
+#          e.g. H200). Do NOT use on RTX 3060 or other pre-Ada cards — use the
+#          int8 preset (moody-krea2-mix-v70-int8.yaml) there instead.
+# License: check the Civitai model page (2731187) before redistribution.
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN.
+
+models:
+  - name: moody-krea2-mix-v80-fp8scaled
+    type: diffusion_model
+    source:
+      provider: civitai
+      model_version_id: 3327123
+      file: 3213091

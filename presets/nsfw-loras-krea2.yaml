@@ -1,6 +1,8 @@
 version: 1
 name: nsfw-loras-krea2
 
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN.
+
 models:
   - name: krea2-nsfw-v4-v43-exp
     type: lora
@@ -43,3 +45,73 @@ models:
     source:
       provider: civitai
       model_version_id: 3111211
+
+  - name: knp-krea2-v3
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3071760
+      file: 2950664
+
+  - name: ms-sagging-breasts-slider-kr2-v1
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3299691
+      file: 3184581
+
+  - name: mystic-xxx-krea2-v10
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3067313
+      file: 2946042
+
+  - name: mystic-xxx-krea2-v40
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3482796
+      file: 3389904
+
+  - name: pornmaster-breasts-slider-krea2-v1
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3125465
+      file: 3005912
+
+  - name: breast-size-slider-krea2-beta
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3070456
+      file: 2949269
+
+  - name: photoreal-betternudes-krea2
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3066702
+      file: 2945389
+
+  - name: snofs-krea2-v10
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3072664
+      file: 2951631
+
+  - name: snofs-krea2-v15
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3390681
+      file: 3280058
+
+  - name: snofs-krea2-v16
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3446779
+      file: 3345891

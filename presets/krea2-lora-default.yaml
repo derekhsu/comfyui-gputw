@@ -1,6 +1,8 @@
 version: 1
 name: krea2-lora-default
 
+# Requires CIVITAI_API_KEY / CIVITAI_TOKEN for Civitai entries.
+
 models:
   - name: skindetails-krea2-loraholic
     type: lora
@@ -20,3 +22,38 @@ models:
       provider: huggingface
       repo_id: derekhsu/loras
       filename: concept/krea2/k2_bp_v2.0.safetensors
+
+  - name: k2-bp-v6.0
+    type: lora
+    source:
+      provider: huggingface
+      repo_id: F16/krea2_bp
+      filename: k2_bp_v6.0.safetensors
+
+  - name: krea2-darkbrush
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3064381
+      file: 2943019
+
+  - name: real-3d-krea2-loraholic
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3066073
+      file: 2944732
+
+  - name: realism-engine-krea2-v2
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3070702
+      file: 2949534
+
+  - name: realism-engine-krea2-v3.1
+    type: lora
+    source:
+      provider: civitai
+      model_version_id: 3109006
+      file: 2988982

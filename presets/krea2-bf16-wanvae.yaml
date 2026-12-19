@@ -1,0 +1,46 @@
+version: 1
+name: krea2-bf16-wanvae
+
+# BF16 variant of krea2-rtx3060-wanvae / krea2-5090-nvfp4.yaml — diffusion
+# model AND text encoder both in full bf16 (DiT 26.28 GB + TE 8.88 GB),
+# VAE stays Wan 2.1. Follows the same principle as the 2026-09-22 correction
+# to qwen-image-2.1-5090.yaml: a "bf16" preset should use the high-precision
+# bf16 path on both DiT and TE, not a quantized TE.
+# VAE entry is identical to the existing presets, so comfy-models skips it
+# when already downloaded.
+#
+# Trade-off noted: TE runs once per generation (no step-time impact either
+# way) and int8 TE showed no quality loss in prior Krea runs — so bf16 here
+# buys consistency with the preset's name, not proven image quality.
+#
+# No cu130 / comfy-kitchen requirement (unlike NVFP4) — runs on any image
+# that already serves the int8 preset. bf16 DiT (26.28) + bf16 TE (8.88)
+# fits 32GB with dynamic VRAM loading (qwen-image-2.1 bf16 experience:
+# 32GB was enough with staging); verify on a real run before relying on it.
+#
+# Sources (all official Comfy-Org, public, no HF_TOKEN):
+#   diffusion_models/krea2_turbo_bf16.safetensors  26.28 GB  <- swap for
+#     krea2_raw_bf16.safetensors (same size) if you want the raw (non-turbo) model
+# License: check Comfy-Org/Krea-2 model card before redistribution.
+
+models:
+  - name: krea2-turbo-bf16
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Krea-2
+      filename: diffusion_models/krea2_turbo_bf16.safetensors
+
+  - name: qwen3vl-4b-bf16
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Krea-2
+      filename: text_encoders/qwen3vl_4b_bf16.safetensors
+
+  - name: wan-2.1-vae
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Wan_2.1_ComfyUI_repackaged
+      filename: split_files/vae/wan_2.1_vae.safetensors

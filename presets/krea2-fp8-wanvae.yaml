@@ -1,0 +1,44 @@
+version: 1
+name: krea2-fp8-wanvae
+
+# FP8 variant of krea2-bf16-wanvae — DiT AND TE both fp8_scaled
+# (DiT 13.14 GB vs 26.28 bf16; TE 5.24 GB vs 8.88 bf16; total 21.7 GB vs
+# 35.2 GB). Chosen over int8_convrot for H200 (Hopper sm_90): native FP8
+# Tensor Cores, cutlass scaled_mm path, no ConvRot rotation overhead.
+# int8_convrot remains the right pick for GPUs without fp8 (sm_89-)
+# e.g. RTX 3060.
+# TE fp8 (not bf16): TE runs once per generation; fp8 keeps ~3 mantissa
+# bits more than int8 and the NVFP4 lesson (4-bit TE hurt prompt
+# adherence) does not apply at 8-bit. VAE stays full precision.
+# VAE entry identical to existing presets -> comfy-models skips it.
+#
+# NOTE: fp8_scaled requires fp8-capable hardware (Ada sm_89+ / Hopper /
+# Blackwell). Do NOT use this preset on the RTX 3060 box.
+#
+# Sources (official Comfy-Org, public, no HF_TOKEN):
+#   diffusion_models/krea2_turbo_fp8_scaled.safetensors  13.14 GB <- swap for
+#     krea2_raw_fp8_scaled.safetensors (same size) for the raw (non-turbo) model
+#   text_encoders/qwen3vl_4b_fp8_scaled.safetensors       5.24 GB
+# License: check Comfy-Org/Krea-2 model card before redistribution.
+
+models:
+  - name: krea2-turbo-fp8
+    type: diffusion_model
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Krea-2
+      filename: diffusion_models/krea2_turbo_fp8_scaled.safetensors
+
+  - name: qwen3vl-4b-fp8
+    type: text_encoder
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Krea-2
+      filename: text_encoders/qwen3vl_4b_fp8_scaled.safetensors
+
+  - name: wan-2.1-vae
+    type: vae
+    source:
+      provider: huggingface
+      repo_id: Comfy-Org/Wan_2.1_ComfyUI_repackaged
+      filename: split_files/vae/wan_2.1_vae.safetensors
